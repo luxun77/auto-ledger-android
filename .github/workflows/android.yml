@@ -1,0 +1,52 @@
+name: Android
+
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened, ready_for_review]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: android-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  android:
+    name: Android tests
+    if: github.event_name != 'push' || !github.event.repository.private
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Verify Gradle Wrapper and offline OCR dependencies
+        run: |
+          sha256sum -c <<'HASHES'
+          498495120a03b9a6ab5d155f5de3c8f0d986a449153702fb80fc80e134484f17  gradle/wrapper/gradle-wrapper.jar
+          e1f6d4b50af16b79a61db3e3799d36bf2a4659a5fb4cae9b5182046653cebec5  app/libs/tesseract4android-4.7.0.aar
+          a5fcb6f0db1e1d6d8522f39db4e848f05984669172e584e8d76b6b3141e1f730  app/src/main/assets/tessdata/chi_sim.traineddata
+          HASHES
+      - name: Unit tests and debug APK
+        run: |
+          ./gradlew --no-daemon --console=plain :app:testDebugUnitTest :app:assembleDebug
+          test -s app/build/outputs/apk/debug/app-debug.apk
+          python3 - <<'PY'
+          from pathlib import Path
+          from xml.etree import ElementTree
+          reports = Path('app/build/test-results/testDebugUnitTest').glob('TEST-*.xml')
+          results = [ElementTree.parse(f).getroot() for f in reports]
+          ran = sum(int(t.get('tests')) - int(t.get('skipped', 0)) for t in results)
+          if not ran or any(int(t.get(k, 0)) for t in results for k in ('failures', 'errors')):
+              raise SystemExit('No passing test suite')
+          print(f'{ran} tests passed')
+          PY

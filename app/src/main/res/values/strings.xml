@@ -1,0 +1,8 @@
+<resources>
+    <string name="app_name">自动记账</string>
+    <string name="accessibility_service_description">
+        识别微信和支付宝交易页的金额、商家和收支方向，自动填写账单和备注。
+        部分微信交易会在本机截屏识别，截图处理后释放，账单只存本机。
+        可随时在系统设置中关闭。
+    </string>
+</resources>

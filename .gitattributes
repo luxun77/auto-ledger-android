@@ -1,0 +1,9 @@
+# 脚本和二进制资源在跨平台检出时保持可用
+gradlew text eol=lf
+gradlew.bat text eol=crlf
+*.jar binary
+*.aar binary
+*.traineddata binary
+*.wav binary
+*.webp binary
+*.png binary

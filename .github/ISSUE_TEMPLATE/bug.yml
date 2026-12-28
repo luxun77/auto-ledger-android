@@ -1,0 +1,50 @@
+name: 记账异常
+description: 漏记、重复记账、金额不对、商户识别错误或应用故障
+title: "[问题] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **这里公开可见。** 请用虚构金额、商户和时间复现，别贴原始通知、短信、账单文件、截图、验证码、卡尾号或诊断日志。
+  - type: input
+    id: system
+    attributes:
+      label: 应用版本、手机型号与 Android 版本
+      placeholder: 例如 1.27，Pixel 7，Android 14
+    validations:
+      required: true
+  - type: dropdown
+    id: source
+    attributes:
+      label: 相关场景
+      options:
+        - 微信
+        - 支付宝
+        - 银行通知或短信
+        - 订单通知或账单导入
+        - 无障碍服务
+        - 手动记账或界面
+        - 其他
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 操作步骤与实际结果
+      description: 说明启用了哪些采集方式，按顺序列出触发条件。涉及解析时只提供编造的格式示例。
+      placeholder: 先收到“向示例面馆付款 12.34 元”，几秒后收到银行扣款通知，出现两笔相同支出。
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: 预期结果
+    validations:
+      required: true
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: 隐私检查
+      options:
+        - label: 已检查所有内容，没有个人信息、真实交易详情或原始日志。
+          required: true
