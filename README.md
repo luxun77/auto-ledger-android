@@ -22,7 +22,7 @@ cd auto-ledger-android
 ./gradlew :app:testDebugUnitTest :app:assembleDebug
 ```
 
-在 Windows 上把 `./gradlew` 换成 `gradlew.bat`。调试包位于 `app/build/outputs/apk/debug/app-debug.apk`。默认支持 ARM64 和 ARMv7，x86_64 模拟器可加 `-PemuAbi=x86_64`。调试版与正式版使用不同签名，请在独立测试设备或模拟器上运行，避免卸载已有账本。
+在 Windows 上请使用纯英文路径，例如 `D:\Projects\auto-ledger-android`。路径含中文时，Android 构建工具可能拒绝启动或找不到测试类。把 `./gradlew` 换成 `gradlew.bat`。调试包位于 `app/build/outputs/apk/debug/app-debug.apk`。默认支持 ARM64 和 ARMv7，x86_64 模拟器可加 `-PemuAbi=x86_64`。调试版与正式版使用不同签名，请在独立测试设备或模拟器上运行，避免卸载已有账本。
 
 ## 授权与隐私
 
